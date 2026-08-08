@@ -88,7 +88,7 @@ def merge_config(args, pytest_args, silent=True, verbose=False):
     except (KeyboardInterrupt, CollectError):
         return False
 
-    if not config_path:
+    if not config_path or config_path.endswith('.toml'):
         return True
 
     config = ConfigParser()
